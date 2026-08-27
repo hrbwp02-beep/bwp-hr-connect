@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BWP HR Connect · ระบบงานบุคคล เบสท์เวิลด์ อินเตอร์พลาส</title>
+<meta name="description" content="หน้าหลักรวมระบบงานบุคคลของบริษัท เบสท์เวิลด์ อินเตอร์พลาส จำกัด" />
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef2f9; --panel:#fff; --panel-2:#f6f8fc; --line:#dbe3f0; --line-2:#e9eef7;
+    --ink:#151f38; --ink-2:#465577; --ink-3:#7a88a6;
+    --accent:#2563eb; --accent-soft:#e6eefc;
+    --core:#2563eb; --core-soft:#e6eefc;
+    --recruit:#0d9488; --recruit-soft:#e0f2ef;
+    --eval:#7c3aed; --eval-soft:#efe9fd;
+    --soon:#64748b; --soon-soft:#eef1f6;
+    --shadow:0 1px 2px rgba(20,31,56,.05), 0 8px 26px rgba(20,31,56,.07);
+    --shadow-lg:0 4px 10px rgba(20,31,56,.08), 0 18px 44px rgba(20,31,56,.12);
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#0a1122; --panel:#111a2e; --panel-2:#0e1626; --line:#26324a; --line-2:#1c2740;
+    --ink:#e8eefb; --ink-2:#a7b4cf; --ink-3:#6f7d9c;
+    --accent:#5b8def; --accent-soft:#16233f;
+    --core:#5b8def; --core-soft:#16233f;
+    --recruit:#34c3b3; --recruit-soft:#0f2b2a;
+    --eval:#a98bf0; --eval-soft:#221a3a;
+    --soon:#8695ad; --soon-soft:#1a2234;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --shadow-lg:0 4px 14px rgba(0,0,0,.4), 0 20px 50px rgba(0,0,0,.5);
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0a1122; --panel:#111a2e; --panel-2:#0e1626; --line:#26324a; --line-2:#1c2740;
+    --ink:#e8eefb; --ink-2:#a7b4cf; --ink-3:#6f7d9c;
+    --accent:#5b8def; --accent-soft:#16233f;
+    --core:#5b8def; --core-soft:#16233f;
+    --recruit:#34c3b3; --recruit-soft:#0f2b2a;
+    --eval:#a98bf0; --eval-soft:#221a3a;
+    --soon:#8695ad; --soon-soft:#1a2234;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    --shadow-lg:0 4px 14px rgba(0,0,0,.4), 0 20px 50px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px 70px}
+
+  header{padding:46px 0 30px;text-align:center}
+  .logo{width:74px;height:74px;margin-bottom:16px}
+  h1{font-size:clamp(26px,4.5vw,36px);font-weight:700;letter-spacing:-.015em;margin:0;text-wrap:balance}
+  .company{font-size:14px;color:var(--ink-2);margin-top:6px}
+  .tagline{font-size:14.5px;color:var(--ink-3);margin-top:14px;max-width:52ch;margin-left:auto;margin-right:auto}
+
+  .section-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:600;margin:32px 0 12px}
+
+  /* การ์ดหลัก (HR Core) */
+  .primary{display:block;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--core);
+    border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
+  .primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .primary .head{display:flex;align-items:flex-start;gap:16px}
+  .icon-box{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 52px}
+  .primary h2{font-size:21px;font-weight:700;margin:0}
+  .primary .desc{color:var(--ink-2);font-size:14.5px;margin-top:6px;max-width:56ch}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 10px;
+    border-radius:999px;background:var(--core-soft);color:var(--core);margin-left:10px;vertical-align:middle}
+  .feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .feat{font-size:12.5px;padding:5px 12px;border-radius:999px;background:var(--panel-2);
+    border:1px solid var(--line-2);color:var(--ink-2)}
+  .go{margin-top:18px;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px;color:var(--core)}
+
+  /* การ์ดรอง */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);
+    border-top:4px solid var(--c);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .card .icon-box{width:44px;height:44px;border-radius:12px;flex:0 0 44px;margin-bottom:14px}
+  .card h3{font-size:16.5px;font-weight:600;margin:0}
+  .card p{color:var(--ink-2);font-size:13.5px;margin:6px 0 0;flex:1}
+  .card .go{margin-top:14px;font-size:13.5px;color:var(--c)}
+  .card.soon{opacity:.62;cursor:default}
+  .card.soon:hover{transform:none;box-shadow:var(--shadow)}
+  .card.soon .go{color:var(--ink-3)}
+
+  /* แถบข้อมูลบัญชี */
+  .note{margin-top:30px;background:var(--accent-soft);border-radius:14px;padding:16px 20px;
+    font-size:13.5px;color:var(--ink-2);line-height:1.85}
+  .note b{color:var(--ink)}
+  .note .mono{font-family:var(--mono);font-size:12.5px}
+
+  footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);
+    text-align:center;color:var(--ink-3);font-size:12.5px}
+  @media(max-width:520px){
+    .primary{padding:22px 20px}
+    .primary .head{flex-direction:column;gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="logo.svg" alt="BWP" />
+    <h1>BWP HR Connect</h1>
+    <div class="company">บริษัท เบสท์เวิลด์ อินเตอร์พลาส จำกัด</div>
+    <p class="tagline">ระบบงานบุคคลทั้งหมดของบริษัท เชื่อมกันบนฐานข้อมูลพนักงานชุดเดียว</p>
+  </header>
+
+  <!-- ===== ระบบหลัก ===== -->
+  <div class="section-label">ระบบหลัก</div>
+  <a class="primary" href="https://hrbwp02-beep.github.io/bwp-hr-core/">
+    <div class="head">
+      <span class="icon-box" style="background:var(--core-soft);color:var(--core)">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </span>
+      <div>
+        <h2>HR Core<span class="badge">ศูนย์กลางข้อมูล</span></h2>
+        <p class="desc">ทะเบียนพนักงาน หน่วยงาน ตำแหน่งงาน เอกสาร ประวัติการทำงาน ผังองค์กร และสิทธิ์ผู้ใช้ — เป็นแหล่งข้อมูลพนักงานที่ทุกระบบอ้างอิง</p>
+      </div>
+    </div>
+    <div class="feats">
+      <span class="feat">ข้อมูลพนักงาน</span>
+      <span class="feat">หน่วยงาน &amp; ตำแหน่ง</span>
+      <span class="feat">เอกสาร &amp; ประวัติ</span>
+      <span class="feat">ผังองค์กร</span>
+      <span class="feat">สิทธิ์ผู้ใช้</span>
+      <span class="feat">บันทึกการใช้งาน</span>
+    </div>
+    <span class="go">เข้าใช้งาน
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </span>
+  </a>
+
+  <!-- ===== ระบบงานด้านอื่น ===== -->
+  <div class="section-label">ระบบงานด้านอื่น</div>
+  <div class="grid">
+
+    <a class="card" style="--c:var(--recruit)" href="https://bwp-recruitment.vercel.app/admin">
+      <span class="icon-box" style="background:var(--recruit-soft);color:var(--recruit)">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+      </span>
+      <h3>ระบบสรรหา</h3>
+      <p>ใบขออัตรากำลัง ผู้สมัคร สัมภาษณ์ อนุมัติรับเข้า สัญญาจ้าง และประเมินทดลองงาน — ส่งต่อผู้สมัครที่ผ่านอนุมัติเข้า HR Core ได้ทันที</p>
+      <span class="go">เข้าใช้งาน
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card" style="--c:var(--eval)" href="https://hrbwp02-beep.github.io/bestworld-hr-performance/">
+      <span class="icon-box" style="background:var(--eval-soft);color:var(--eval)">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </span>
+      <h3>ระบบประเมินผล</h3>
+      <p>ตั้งเป้าหมาย KPI ประเมินตนเอง ประเมินโดยหัวหน้า สายอนุมัติ รับทราบผล แผนพัฒนา และรายงานผลการปฏิบัติงาน</p>
+      <span class="go">เข้าใช้งาน
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <div class="card soon" style="--c:var(--soon)">
+      <span class="icon-box" style="background:var(--soon-soft);color:var(--soon)">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+      </span>
+      <h3>ระบบลา &amp; เวลาทำงาน</h3>
+      <p>ยื่นใบลา อนุมัติการลา สถิติวันลา และบันทึกเวลาทำงาน — ออกแบบให้เชื่อมกับ HR Core ไว้แล้ว</p>
+      <span class="go">อยู่ระหว่างพัฒนา</span>
+    </div>
+
+    <div class="card soon" style="--c:var(--soon)">
+      <span class="icon-box" style="background:var(--soon-soft);color:var(--soon)">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/>
+        </svg>
+      </span>
+      <h3>ระบบฝึกอบรม</h3>
+      <p>แผนอบรมประจำปี บันทึกการเข้าอบรม ใบรับรอง และเชื่อมกับแผนพัฒนารายบุคคลจากระบบประเมินผล</p>
+      <span class="go">อยู่ระหว่างพัฒนา</span>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>บัญชีเข้าใช้งาน</b> — ใช้อีเมลและรหัสผ่านเดียวกันได้ทุกระบบ
+    (ผู้ดูแลระบบ: <span class="mono">hr.admin@bestworld.co.th</span>)<br>
+    หัวหน้างานและผู้จัดการเข้าด้วยอีเมล <span class="mono">รหัสพนักงาน@bestworld.co.th</span> ·
+    พนักงานทั่วไปดูผลประเมินของตนเองได้ที่หน้าเข้าสู่ระบบของระบบประเมินผล โดยใช้รหัสพนักงานและวันเกิด
+  </div>
+
+  <footer>
+    BWP HR Connect · ทุกระบบใช้ฐานข้อมูลพนักงานชุดเดียวกัน
+  </footer>
+
+</div>
+</body>
+</html>
